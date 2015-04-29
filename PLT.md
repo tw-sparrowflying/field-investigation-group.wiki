@@ -8,12 +8,12 @@ In order to formulate and discuss properties of a programming language,
 the formal definition or interpretation that programming language must be given first.
 The study of semantics precisely targets this problem.
 
-There are (at least) two popular types of semantics: operational semantics and
+There are (at least) two popular sorts of semantics: operational semantics and
 denotational semantics. The operational semantics addresses the problem by giving
 a reduction relation between terms that describes how a program should evaluate,
 while the denotational semantics maps the given term to a mathematical object.
 
-For example, given the language
+For example, given the language (inspired by [2])
 
 ```
 e  ::=  z  |  s(e)
@@ -84,11 +84,41 @@ should `g` refer to is ambiguous.
 
 **References**
 
-1. [Semantics (computer science)](http://en.wikipedia.org/wiki/Semantics_(computer_science))
+1. [Semantics (computer science)](http://en.wikipedia.org/wiki/Semantics_(computer_science)).
 
 1. Robert Harper. *Practical Foundations for Programming Languages*. Cambridge University Press.
 
 ### Types and Logic
+On the one hand, operational semantics and denotational semantics concerns
+the *dynamic* behavior of a programming language. On the other hand, type
+system concerns the *static* behavior of a programming language [1].
+[2] describes type systems as "a tractable syntactic method for proving the
+absence of certain program behaviors by classifying phrases according to
+the kinds of values they compute."
+
+Type systems are often expected to be *sound* with respect to the dynamic
+semantics, thus eliminating certain run time errors. From another
+perspective, it is also possible to view type systems as *abstract values* [4],
+even obtaining type systems via abstract interpretation, thus guarentee its
+correctness.
+
+In the 1960s, Howard made explicit the so called Curry-Howard Correspondence [3]
+that related type systems of programming languages to natural deduction proof
+systems. Along the line of Brouwer–Heyting–Kolmogorov interpretation, type systems
+is used as proof systems where types correspond to propositions and terms
+correspond to proofs. One such system is the dependent type system [5].
+
+**References**
+
+1. Robert Harper. *Practical Foundations for Programming Languages*. Cambridge University Press.
+
+1. Benjamin C. Pierce. *Types and Programming Languages*. The MIT Press
+
+1. [Curry-Howard Correspondence](http://en.wikipedia.org/wiki/Curry%E2%80%93Howard_correspondence).
+
+1. Oleg Kiselyov and Chung-chieh Shan. [Interpreting types as abstract values](http://okmij.org/ftp/Haskell/AlgorithmsH.html#teval). FLOLAC 2008 lecture.
+
+1. [Dependent type](http://en.wikipedia.org/wiki/Dependent_type).
 
 ### Language Implementation
 
