@@ -3,7 +3,7 @@
 ### Introduciton
 
 
-#### Operational and Denotational Semantics
+### Operational and Denotational Semantics
 In order to formulate and discuss properties of a programming language,
 the formal definition or interpretation that programming language must be given first.
 The study of semantics precisely targets this problem.
@@ -187,6 +187,6 @@ logic. This is one manifestation of the Curry-Howard correspondence.
 1. [Dependent type](http://en.wikipedia.org/wiki/Dependent_type).
 
 ### Language Implementation
-
-### Interesting Language Constructs
-
+#### Stacking Features
+#### Program Transformation: Continuation Passing Style
+#### Abstract Machines
