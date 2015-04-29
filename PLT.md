@@ -108,6 +108,72 @@ systems. Along the line of Brouwer–Heyting–Kolmogorov interpretation, type s
 is used as proof systems where types correspond to propositions and terms
 correspond to proofs. One such system is the dependent type system [5].
 
+For example, let us extend the above language with lambda functions.
+
+```
+e  ::=  z  |  s(e)
+    |   e + e
+    |   x
+    |   λx. e
+    |   e e            ;  function application
+```
+
+Its (small step) operational semantics is extended to
+
+```
+    e1 ~> e1'
+----------------- (app-L)
+e1 e2  ~>  e1' e2
+
+
+------------------------- (app)
+(λx. e1) e2  ~>  e1[e2/x]
+```
+
+One possible type system classifies function types and numbers.
+The types are
+
+```
+t  ::=  α | N         ; type variable, natural numbers
+    |   t -> t        ; function. `->` associates to the right
+```
+
+with typing rules
+
+```
+----------
+Γ |- z : N
+
+
+Γ |- e : N
+-------------
+Γ |- s(e) : N
+
+
+Γ |- e1 : N      Γ |- e2 : N
+----------------------------
+      Γ |- e1 + e2 : N
+
+
+ x:t is in Γ
+------------
+ Γ |- x : t
+
+
+  Γ, x:t1 |- e : t2
+---------------------
+Γ |- λx.e : t1 -> t2
+
+
+Γ |- e1 : t1 -> t2      Γ |- e2 : t1
+------------------------------------
+          Γ |- e1 e2 : t2
+```
+
+If we suppress terms in typing rules and leave only types, the
+result is an intuinistic (proof) deduction system for propositional
+logic. This is one manifestation of the Curry-Howard correspondence.
+
 **References**
 
 1. Robert Harper. *Practical Foundations for Programming Languages*. Cambridge University Press.
